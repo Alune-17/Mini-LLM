@@ -6,13 +6,11 @@ dic = {}
 dic_inversed = {}
 # 1. Le vocabulaire : caractère -> identifiant
 def dictionnary(corp):
-    i = 0
+    i = 1
     for c in corp:
         if c not in dic:
             dic[c] = i
             i+=1
-        else:
-            pass
 
 # 2. Le dictionnaire inverse : identifiant -> caractère
 # A ton besoin de construire un dictionnaire à l'envers ?
@@ -21,8 +19,6 @@ def dictionnary_inversed(dic):
     for k,v in dic.items():
         if v not in dic_inversed:
             dic_inversed[v] = k
-        else:
-            pass
 
 # 3. Du texte vers les identifiants
 def encode(prompt):
@@ -31,7 +27,7 @@ def encode(prompt):
         if c in dic:
             encoded_prompt.append(dic[c])
         else:
-            encoded_prompt.append(-1)
+            encoded_prompt.append(0)
     return encoded_prompt
 
 
